@@ -16,7 +16,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color.Companion.Gray
 import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.unit.dp
-
+import com.example.khaperskiyteam.data.repository.DemoData
+import com.example.khaperskiyteam.presentation.components.ScreenTitle
+import com.example.khaperskiyteam.presentation.components.TeamCard
+import com.example.khaperskiyteam.presentation.theme.KTColors.Background
+import com.example.khaperskiyteam.presentation.theme.KTColors.Primary
+import androidx.compose.foundation.lazy.items
 @Composable
 fun ScheduleScreen() {
     Column(
@@ -33,7 +38,7 @@ fun ScheduleScreen() {
             items(DemoData.trainings) { training ->
                 TeamCard {
                     Text(training.date, color = Gray)
-                    Text(training.title, color = TeamRed)
+                    Text(training.title, color = Primary)
                     Text(training.time, color = White)
                     Text("Группа: ${training.group}", color = White)
                     Text("Тренер: ${training.coach}", color = Gray)
@@ -72,13 +77,13 @@ fun GroupsScreen() {
 
                 Text(
                     "Свободно ${group.availablePlaces} из ${group.totalPlaces}",
-                    color = TeamRed
+                    color = Primary
                 )
 
                 Button(
                     onClick = {},
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = TeamRed
+                        containerColor = Primary
                     )
                 ) {
                     Text("Выбрать группу")

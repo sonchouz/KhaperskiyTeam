@@ -21,6 +21,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color.Companion.Gray
 import androidx.compose.ui.unit.dp
+import com.example.khaperskiyteam.presentation.components.ScreenTitle
+import com.example.khaperskiyteam.presentation.components.TeamButton
+import com.example.khaperskiyteam.presentation.theme.KTColors.Background
 
 @Composable
 fun LoginScreen(

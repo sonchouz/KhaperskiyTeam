@@ -1,5 +1,6 @@
 package com.example.khaperskiyteam.data.repository
 
+import com.example.khaperskiyteam.data.model.PublicAthleteDto
 import com.example.khaperskiyteam.data.supabase.SupabaseProvider
 import io.github.jan.supabase.postgrest.postgrest
 

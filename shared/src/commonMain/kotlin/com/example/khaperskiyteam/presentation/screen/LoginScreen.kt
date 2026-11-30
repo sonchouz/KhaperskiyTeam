@@ -12,14 +12,21 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.khaperskiyteam.data.repository.AuthRepository
+import com.example.khaperskiyteam.presentation.components.KTPasswordField
+import com.example.khaperskiyteam.presentation.components.KTPrimaryButton
+import com.example.khaperskiyteam.presentation.components.KTTextButton
+import com.example.khaperskiyteam.presentation.components.KTTextField
 import kotlinx.coroutines.launch
-
+import com.example.khaperskiyteam.presentation.theme.KTColors
 @Composable
 fun LoginScreen(
     repository: AuthRepository,

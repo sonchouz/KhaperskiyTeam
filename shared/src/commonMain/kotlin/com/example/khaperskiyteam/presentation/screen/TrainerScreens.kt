@@ -3,6 +3,7 @@ package com.example.khaperskiyteam.presentation.screen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,6 +22,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color.Companion.Gray
 import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.unit.dp
+import com.example.khaperskiyteam.data.repository.DemoData
+import com.example.khaperskiyteam.presentation.components.ScreenTitle
+import com.example.khaperskiyteam.presentation.components.TeamButton
+import com.example.khaperskiyteam.presentation.components.TeamCard
+import com.example.khaperskiyteam.presentation.navigation.Routes
+import com.example.khaperskiyteam.presentation.theme.KTColors.Background
+import com.example.khaperskiyteam.presentation.theme.KTColors.Primary
+import com.example.khaperskiyteam.presentation.theme.KTColors.Success
 
 @Composable
 fun TrainerScreen(
@@ -39,7 +49,7 @@ fun TrainerScreen(
 
         TeamCard {
             Text("Мои тренировки", color = White)
-            Text("3 занятия на этой неделе", color = TeamRed)
+            Text("3 занятия на этой неделе", color = Primary)
         }
 
         Spacer(Modifier.height(16.dp))
@@ -72,14 +82,14 @@ fun TrainerScheduleScreen() {
             TeamCard(
                 modifier = Modifier.padding(bottom = 12.dp)
             ) {
-                Text(training.title, color = TeamRed)
+                Text(training.title, color = Primary)
                 Text(training.date, color = White)
                 Text(training.time, color = Gray)
 
                 TextButton(
                     onClick = {}
                 ) {
-                    Text("Изменить тренировку", color = TeamRed)
+                    Text("Изменить тренировку", color = Primary)
                 }
             }
         }

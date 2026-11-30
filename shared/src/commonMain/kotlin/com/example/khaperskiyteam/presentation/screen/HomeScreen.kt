@@ -21,6 +21,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.khaperskiyteam.data.repository.AthleteRepository
+import com.example.khaperskiyteam.data.repository.EventRepository
+import com.example.khaperskiyteam.data.repository.MembershipRepository
+import com.example.khaperskiyteam.presentation.components.KTCard
+import com.example.khaperskiyteam.presentation.components.KTOutlinedButton
+import com.example.khaperskiyteam.presentation.components.KTPrimaryButton
+import com.example.khaperskiyteam.presentation.theme.KTColors
 
 @Composable
 fun HomeScreen(

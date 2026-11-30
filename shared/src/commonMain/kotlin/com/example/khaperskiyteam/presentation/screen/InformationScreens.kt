@@ -12,6 +12,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color.Companion.Gray
 import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.unit.dp
+import com.example.khaperskiyteam.data.repository.DemoData
+import com.example.khaperskiyteam.presentation.components.ScreenTitle
+import com.example.khaperskiyteam.presentation.components.TeamCard
+import com.example.khaperskiyteam.presentation.theme.KTColors.Background
+import com.example.khaperskiyteam.presentation.theme.KTColors.Primary
 
 @Composable
 fun AthletesScreen() {
@@ -34,7 +39,7 @@ fun AthletesScreen() {
                 Text(athlete.belt, color = Gray)
                 Text(
                     "🏅 ${athlete.medals} медали",
-                    color = TeamRed
+                    color = Primary
                 )
             }
         }
@@ -57,7 +62,7 @@ fun EventsScreen() {
             TeamCard(
                 modifier = Modifier.padding(bottom = 12.dp)
             ) {
-                Text(event.category.uppercase(), color = TeamRed)
+                Text(event.category.uppercase(), color = Primary)
                 Text(event.title, color = White)
                 Text(event.date, color = Gray)
                 Text(event.location, color = Gray)

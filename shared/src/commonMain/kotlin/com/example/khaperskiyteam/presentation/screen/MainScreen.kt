@@ -11,6 +11,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.example.khaperskiyteam.data.repository.AthleteRepository
+import com.example.khaperskiyteam.data.repository.AuthRepository
+import com.example.khaperskiyteam.data.repository.EventRepository
+import com.example.khaperskiyteam.data.repository.MembershipRepository
+import com.example.khaperskiyteam.data.repository.ProfileRepository
+import com.example.khaperskiyteam.presentation.components.KTBottomNavigation
+import com.example.khaperskiyteam.presentation.screens.main.MembershipsScreen
+import com.example.khaperskiyteam.presentation.theme.KTColors
 
 @Composable
 fun MainScreen(

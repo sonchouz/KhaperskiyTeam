@@ -12,6 +12,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color.Companion.Gray
 import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.unit.dp
+import com.example.khaperskiyteam.data.repository.DemoData
+import com.example.khaperskiyteam.presentation.components.ScreenTitle
+import com.example.khaperskiyteam.presentation.components.TeamButton
+import com.example.khaperskiyteam.presentation.components.TeamCard
+import com.example.khaperskiyteam.presentation.navigation.Routes
+import com.example.khaperskiyteam.presentation.theme.KTColors.Background
+import com.example.khaperskiyteam.presentation.theme.KTColors.Primary
 
 @Composable
 fun AdminScreen(
@@ -29,7 +36,7 @@ fun AdminScreen(
 
         TeamCard {
             Text("Статистика команды", color = White)
-            Text("30+ спортсменов", color = TeamRed)
+            Text("30+ спортсменов", color = Primary)
             Text("3 тренировочные группы", color = Gray)
             Text("3 тренировки в расписании", color = Gray)
         }
@@ -66,7 +73,7 @@ fun AdminUsersScreen() {
             ) {
                 Text(athlete.fullName, color = White)
                 Text(athlete.belt, color = Gray)
-                Text("Спортсмен", color = TeamRed)
+                Text("Спортсмен", color = Primary)
             }
         }
     }

@@ -1,65 +1,197 @@
-package com.example.khaperskiyteam.presentation.screen
+package com.example.khaperskiyteam.presentation.screens.main
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color.Companion.Gray
-import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.unit.dp
 
-@Composable
-fun MembershipsScreen() {
-    Column(
-        Modifier
-            .fillMaxSize()
-            .background(Background)
-            .padding(20.dp)
-    ) {
-        ScreenTitle("Абонементы")
+import com.example.khaperskiyteam.data.model.MembershipDto
+import com.example.khaperskiyteam.data.repository.MembershipRepository
+import com.example.khaperskiyteam.presentation.components.KTPrimaryButton
+import com.example.khaperskiyteam.presentation.components.MembershipCard
+import com.example.khaperskiyteam.presentation.theme.KTColors
+import khaperskiyteam.shared.generated.resources.Res
+import khaperskiyteam.shared.generated.resources.background
+import khaperskiyteam.shared.generated.resources.logo
 
+import org.jetbrains.compose.resources.painterResource
+
+@Composable
+fun MembershipsScreen(
+    repository: MembershipRepository
+) {
+    var memberships by remember {
+        mutableStateOf<List<MembershipDto>>(emptyList())
+    }
+
+    var isLoading by remember {
+        mutableStateOf(true)
+    }
+
+    var error by remember {
+        mutableStateOf<String?>(null)
+    }
+
+    var selectedMembership by remember {
+        mutableStateOf<MembershipDto?>(null)
+    }
+
+    var reload by remember {
+        mutableStateOf(0)
+    }
+
+    LaunchedEffect(reload) {
+        isLoading = true
+        error = null
+
+        repository.getMemberships()
+            .onSuccess {
+                memberships = it
+            }
+            .onFailure {
+                error = it.message
+                    ?: "Ошибка загрузки абонементов"
+            }
+
+        isLoading = false
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
         Text(
-            "Выбери подходящий формат тренировок",
-            color = Gray
+            text = "АБОНЕМЕНТЫ",
+            color = KTColors.White,
+            style = MaterialTheme.typography.headlineMedium
         )
 
-        Spacer(Modifier.height(20.dp))
+        when {
+            isLoading -> {
+                Box(
+                    modifier = Modifier.weight(1f)
+                        .fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(
+                        color = KTColors.Primary
+                    )
+                }
+            }
 
-        DemoData.memberships.forEach { item ->
-            TeamCard(
-                modifier = Modifier.padding(bottom = 16.dp)
-            ) {
+            error != null -> {
                 Text(
-                    item.name.uppercase(),
-                    color = TeamRed
+                    text = error.orEmpty(),
+                    color = KTColors.Error
                 )
 
-                Spacer(Modifier.height(8.dp))
-
-                Text(
-                    if (item.sessions == 0) "Безлимит"
-                    else "${item.sessions} занятий",
-                    color = White
+                KTPrimaryButton(
+                    text = "Повторить",
+                    onClick = { reload++ }
                 )
+            }
 
-                Text(item.duration, color = Gray)
-
-                Spacer(Modifier.height(12.dp))
-
+            memberships.isEmpty() -> {
                 Text(
-                    "${item.price} ₽",
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = White
+                    text = "Абонементы отсутствуют",
+                    color = KTColors.Muted
                 )
+            }
 
-                Text(item.description, color = Gray)
+            else -> {
+                LazyColumn(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement =
+                        Arrangement.spacedBy(16.dp)
+                ) {
+                    items(
+                        items = memberships,
+                        key = { it.id }
+                    ) { membership ->
+
+                        MembershipCard(
+                            name = membership.name,
+                            price = formatMembershipPrice(
+                                membership.price
+                            ),
+                            background = painterResource(
+                                Res.drawable.background
+                            ),
+                            logo = painterResource(
+                                Res.drawable.logo
+                            ),
+                            onClick = {
+                                selectedMembership = membership
+                            }
+                        )
+                    }
+                }
             }
         }
     }
+
+    selectedMembership?.let { membership ->
+
+        AlertDialog(
+            onDismissRequest = {
+                selectedMembership = null
+            },
+            title = {
+                Text(membership.name)
+            },
+            text = {
+                Column(
+                    verticalArrangement =
+                        Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        "Стоимость: " +
+                                formatMembershipPrice(
+                                    membership.price
+                                )
+                    )
+
+                    Text(
+                        "Количество занятий: " +
+                                membership.sessionsCount
+                    )
+
+                    membership.validityDays?.let {
+                        Text("Срок действия: $it дн.")
+                    }
+
+                    membership.description?.let {
+                        Text(it)
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        selectedMembership = null
+                    }
+                ) {
+                    Text("Закрыть")
+                }
+            }
+        )
+    }
+}
+
+private fun formatMembershipPrice(
+    price: Double
+): String {
+    val value = if (price % 1.0 == 0.0) {
+        price.toLong().toString()
+    } else {
+        price.toString().replace(".", ",")
+    }
+
+    return "$value руб."
 }

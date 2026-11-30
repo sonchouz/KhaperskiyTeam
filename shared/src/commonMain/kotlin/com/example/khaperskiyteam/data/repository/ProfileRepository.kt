@@ -1,5 +1,6 @@
 package com.example.khaperskiyteam.data.repository
 
+import com.example.khaperskiyteam.data.model.BeltDto
 import com.example.khaperskiyteam.data.model.UserDto
 import com.example.khaperskiyteam.data.model.UserRole
 import com.example.khaperskiyteam.data.supabase.SupabaseProvider

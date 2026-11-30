@@ -15,6 +15,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -25,7 +26,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-
+import com.example.khaperskiyteam.data.repository.AuthRepository
+import com.example.khaperskiyteam.data.repository.ProfileRepository
+import com.example.khaperskiyteam.presentation.components.KTCard
+import com.example.khaperskiyteam.presentation.components.KTPrimaryButton
+import com.example.khaperskiyteam.presentation.components.ProfileCard
+import com.example.khaperskiyteam.presentation.components.ProfileMenuItem
+import com.example.khaperskiyteam.presentation.theme.KTColors
+import kotlinx.coroutines.launch
+import com.example.khaperskiyteam.data.model.UserDto
 @Composable
 fun ProfileScreen(
     isGuest: Boolean,

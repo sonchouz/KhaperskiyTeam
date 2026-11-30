@@ -1,10 +1,28 @@
 package com.example.khaperskiyteam.data.model
 
-data class Membership(
-    val id: Int,
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class MembershipDto(
+
+    val id: Long,
+
     val name: String,
-    val sessions: Int,
-    val price: Int,
-    val duration: String,
-    val description: String
+
+    @SerialName("training_type")
+    val trainingType: String,
+
+    @SerialName("sessions_count")
+    val sessionsCount: Int,
+
+    val price: Double,
+
+    @SerialName("validity_days")
+    val validityDays: Int? = null,
+
+    val description: String? = null,
+
+    @SerialName("is_active")
+    val isActive: Boolean = true
 )

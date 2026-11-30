@@ -2,8 +2,13 @@ package com.example.khaperskiyteam.presentation.navigation
 
 import androidx.compose.runtime.*
 import com.example.khaperskiyteam.data.repository.*
-import com.example.khaperskiyteam.presentation.screens.auth.*
-import com.example.khaperskiyteam.presentation.screens.main.*
+import com.example.khaperskiyteam.presentation.screen.LoginScreen
+import com.example.khaperskiyteam.presentation.screen.MainScreen
+import com.example.khaperskiyteam.presentation.screen.RegistrationScreen
+import com.example.khaperskiyteam.presentation.screen.RegistrationSuccessScreen
+import com.example.khaperskiyteam.presentation.screen.SplashScreen
+import com.example.khaperskiyteam.presentation.screen.WelcomeScreen
+
 
 @Composable
 fun AppNavigator() {

@@ -43,25 +43,48 @@ object DemoData {
         )
     )
 
-    val memberships = listOf(
-        Membership(
-            1, "Старт", 4, 2000,
-            "30 дней", "4 занятия"
+    val memberships: List<MembershipDto> = listOf(
+        MembershipDto(
+            id = 1L,
+            name = "Разовое занятие",
+            trainingType = "group",
+            sessionsCount = 1,
+            price = 600.0,
+            validityDays = null,
+            description = "Разовое посещение тренировки",
+            isActive = true
         ),
-        Membership(
-            2, "Стандарт", 8, 3500,
-            "30 дней", "8 занятий"
+        MembershipDto(
+            id = 2L,
+            name = "4 занятия",
+            trainingType = "group",
+            sessionsCount = 4,
+            price = 2200.0,
+            validityDays = 30,
+            description = "Абонемент на 4 тренировки",
+            isActive = true
         ),
-        Membership(
-            3, "PRO", 12, 4500,
-            "30 дней", "12 занятий"
+        MembershipDto(
+            id = 3L,
+            name = "8 занятий",
+            trainingType = "group",
+            sessionsCount = 8,
+            price = 4000.0,
+            validityDays = 30,
+            description = "Абонемент на 8 тренировок",
+            isActive = true
         ),
-        Membership(
-            4, "Безлимит", 0, 6000,
-            "30 дней", "Неограниченное количество занятий"
+        MembershipDto(
+            id = 4L,
+            name = "12 занятий",
+            trainingType = "group",
+            sessionsCount = 12,
+            price = 5000.0,
+            validityDays = 30,
+            description = "Абонемент на 12 тренировок",
+            isActive = true
         )
     )
-
     val athletes = listOf(
         Athlete(1, "Смирнов Александр", 22, "Коричневый пояс", 3),
         Athlete(2, "Кузнецов Илья", 19, "Синий пояс", 1),

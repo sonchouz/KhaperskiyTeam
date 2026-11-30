@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -14,7 +16,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.khaperskiyteam.presentation.components.KTOutlinedButton
+import com.example.khaperskiyteam.presentation.components.KTPrimaryButton
+import com.example.khaperskiyteam.presentation.components.KTTextButton
+import com.example.khaperskiyteam.presentation.theme.KTColors
 import khaperskiyteam.shared.generated.resources.Res
+import khaperskiyteam.shared.generated.resources.logo
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
@@ -37,7 +44,7 @@ fun WelcomeScreen(
 
         Image(
             painter = painterResource(
-                Res.drawable.membership_logo
+                Res.drawable.logo
             ),
             contentDescription = null,
             modifier = Modifier.size(220.dp)
